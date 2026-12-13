@@ -132,7 +132,7 @@ export const CraftingPanel: React.FC<CraftingPanelProps> = ({
   onCookDish,
 }) => {
   const [activeCategory, setActiveCategory] = useState<CraftCategory>('tools');
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(() => !(typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches)); // 手機上預設收起，避免蓋住遊戲畫面
 
   // Cooking System States
   const [cookingSlots, setCookingSlots] = useState<(ResourceType | null)[]>([null, null, null, null]);

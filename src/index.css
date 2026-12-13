@@ -55,3 +55,14 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #8b684a;
 }
+
+/* 手機橫放（螢幕高度不到 600px 的觸控裝置）：介面縮小並重新排列，避免互相重疊、留出左下角給虛擬搖桿 */
+@media (pointer: coarse) and (max-height: 600px), (pointer: coarse) and (max-width: 600px) {
+  .dw-header { zoom: 0.7; }
+  .dw-clock { zoom: 0.5; top: 110px; }
+  .dw-stats { zoom: 0.6; top: 12px; right: auto; left: 50%; transform: translateX(-50%); flex-direction: row; }
+  .dw-craft { zoom: 0.6; top: 80px; }
+  .dw-inv { zoom: 0.62; }
+  .dw-toast { zoom: 0.8; bottom: 90px; }
+  .dw-actions { zoom: 0.8; bottom: 70px; }
+}

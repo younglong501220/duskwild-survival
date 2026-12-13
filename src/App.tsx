@@ -468,7 +468,7 @@ export default function App() {
       />
 
       {/* 3. Top Header Bar */}
-      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-3 pointer-events-none">
+      <header className="dw-header absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-3 pointer-events-none">
         {/* Brand Zone */}
         <div className="flex items-center gap-3 pointer-events-auto">
           <div className="flex items-center gap-2 px-3 py-1 bg-[#1a120c]/90 border-2 border-[#523b2a] rounded-lg shadow-lg">
@@ -506,7 +506,7 @@ export default function App() {
       </header>
 
       {/* 4. Top-Right Clock Dial, Weather & Radar */}
-      <div className="absolute top-16 right-4 z-20 flex flex-col items-end gap-2.5 pointer-events-none">
+      <div className="dw-clock absolute top-16 right-4 z-20 flex flex-col items-end gap-2.5 pointer-events-none">
         <ClockDial
           dayCount={stats.dayCount}
           timeOfDay={stats.timeOfDay}
@@ -524,7 +524,7 @@ export default function App() {
       </div>
 
       {/* 5. Right-Hand Survival Stat Badges */}
-      <div className="absolute top-96 right-4 z-20 flex flex-col gap-2.5 pointer-events-auto select-none">
+      <div className="dw-stats absolute top-96 right-4 z-20 flex flex-col gap-2.5 pointer-events-auto select-none">
         <StatBadge
           label="飽食度"
           subLabel="Hunger"
@@ -552,7 +552,7 @@ export default function App() {
       </div>
 
       {/* 6. Left-Hand Crafting & Cooking Panel */}
-      <div className="absolute top-20 left-4 z-20">
+      <div className="dw-craft absolute top-20 left-4 z-20">
         <CraftingPanel
           inventory={inventory}
           techLevel={stats.techLevel}
@@ -563,7 +563,7 @@ export default function App() {
 
       {/* 7. Center Message HUD Toast */}
       {systemMessage && (
-        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[90vw] text-center pointer-events-none">
+        <div className="dw-toast absolute bottom-28 left-1/2 -translate-x-1/2 z-20 max-w-[90vw] text-center pointer-events-none">
           <div className="inline-block px-4 py-2 bg-[#170f0a]/95 border-2 border-[#684b35] rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
             <p className="font-cinzel text-xs md:text-sm font-bold text-[#f2e2be] tracking-wide">
               {systemMessage}
@@ -573,7 +573,7 @@ export default function App() {
       )}
 
       {/* 8. Bottom Inventory Bar */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[95vw]">
+      <div className="dw-inv absolute bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[95vw]">
         <InventoryBar
           inventory={inventory}
           equippedTool={equippedTool}

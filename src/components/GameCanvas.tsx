@@ -1,3 +1,4 @@
+import { mountVirtualPad } from '../virtualPad';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import {
@@ -1085,13 +1086,27 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     writeSave(DUSKWILD_SAVE_KEY, data);
   }), []);
 
+  // 手機虛擬搖桿：控制角色走動（採集、旋轉視角用畫面上原有的按鈕）
+  useEffect(
+    () =>
+      mountVirtualPad({
+        buttons: [],
+        // 直向時物品欄會延伸到左下角，搖桿改放在物品欄上方
+        bottomOffset: () => {
+          const inv = document.querySelector('.dw-inv')?.getBoundingClientRect();
+          return inv && inv.left < 160 ? window.innerHeight - inv.top + 12 : 16;
+        },
+      }),
+    [],
+  );
+
   return (
     <div className="relative w-full h-full">
       {/* Three.js Canvas Container */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* On-screen Camera & Action Controls (Useful on mobile or quick clicking) */}
-      <div className="absolute bottom-24 right-4 flex flex-col items-end gap-2.5 z-30 pointer-events-auto select-none">
+      <div className="dw-actions absolute bottom-24 right-4 flex flex-col items-end gap-2.5 z-30 pointer-events-auto select-none">
         {/* Weather Toggle & Quick Camera Rotate buttons */}
         <div className="flex gap-2">
           {/* Weather Toggle Button */}
