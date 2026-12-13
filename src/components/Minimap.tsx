@@ -262,7 +262,7 @@ export const Minimap: React.FC<MinimapProps> = ({
       ctx.stroke();
     });
 
-    // 5. PLAYER WILSON CENTER MARKER
+    // 5. PLAYER CENTER MARKER
     ctx.fillStyle = '#ffd54f';
     ctx.beginPath();
     ctx.arc(half, half, 3.8, 0, Math.PI * 2);

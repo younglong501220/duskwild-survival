@@ -1,5 +1,5 @@
 /**
- * Don't Starve procedural Web Audio API sound synthesizer
+ * Duskwild procedural Web Audio API sound synthesizer
  * Zero external audio assets required; fully self-contained.
  */
 

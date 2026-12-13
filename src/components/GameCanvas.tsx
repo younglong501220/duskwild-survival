@@ -593,7 +593,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     dirLight.position.set(50, 90, 50);
     scene.add(dirLight);
 
-    // Wilson's Torch/Lantern Light
+    // Player torch/Lantern Light
     const torchLight = new THREE.PointLight(0xffaa33, 0, 18, 1.5);
     scene.add(torchLight);
     torchLightRef.current = torchLight;
@@ -625,7 +625,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     rainParticles.visible = false;
     scene.add(rainParticles);
 
-    // --- Wilson Player Mesh ---
+    // --- Player Mesh ---
     playerTexturesRef.current.normal = createPlayerTexture(false, false);
     const playerMat = new THREE.MeshLambertMaterial({
       map: playerTexturesRef.current.normal,
@@ -856,7 +856,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       }
 
-      // Update Wilson's Light source
+      // Update Player light source
       if (hasTorchEquipped || nearCampfire) {
         torchLight.position.set(state.playerX, 2.4, state.playerZ);
         torchLight.intensity = 1.8 + Math.random() * 0.25;

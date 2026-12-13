@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * Procedural Hand-Drawn Gothic Billboard Textures
- * Distinctive Don't Starve Tim Burton aesthetic:
+ * Hand-drawn gothic storybook aesthetic:
  * - Scratchy ink outlines (cross-hatching)
  * - Muted sepia / forest tones
  * - Distressed silhouettes
@@ -24,39 +24,47 @@ export function createPlayerTexture(hasTorch: boolean = false, hasAxe: boolean =
   ctx.ellipse(128, 240, 38, 12, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // --- Wilson's iconic spiky black hair (back layer) ---
-  ctx.fillStyle = '#110f12';
-  ctx.strokeStyle = '#050405';
+  // --- Ginger curly hair (back layer) ---
+  ctx.fillStyle = '#b5562a';
+  ctx.strokeStyle = '#3a1a0c';
+  ctx.lineWidth = 4;
+  for (const [cx, cy, r] of [[86, 112, 22], [170, 112, 22], [92, 140, 18], [164, 140, 18]] as const) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // --- Knitted teal beanie with pom-pom ---
+  ctx.fillStyle = '#2f8f86';
+  ctx.strokeStyle = '#0f2e2b';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.moveTo(70, 95);
-  ctx.lineTo(25, 45); // left huge spike
-  ctx.lineTo(60, 55);
-  ctx.lineTo(50, 20); // top left spike
-  ctx.lineTo(95, 40);
-  ctx.lineTo(128, 8); // center top spike
-  ctx.lineTo(160, 40);
-  ctx.lineTo(205, 20); // top right spike
-  ctx.lineTo(195, 55);
-  ctx.lineTo(230, 45); // right huge spike
-  ctx.lineTo(185, 95);
+  ctx.moveTo(78, 92);
+  ctx.quadraticCurveTo(80, 28, 128, 26);
+  ctx.quadraticCurveTo(176, 28, 178, 92);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
-
-  // Hair scratchy highlights
-  ctx.strokeStyle = '#322d36';
+  // ribbing lines
+  ctx.strokeStyle = '#1d5e58';
   ctx.lineWidth = 2.5;
+  for (let x = 96; x <= 160; x += 16) {
+    ctx.beginPath();
+    ctx.moveTo(x, 40);
+    ctx.lineTo(x, 86);
+    ctx.stroke();
+  }
+  // pom-pom
+  ctx.fillStyle = '#f2d16b';
+  ctx.strokeStyle = '#5a4510';
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(128, 18);
-  ctx.lineTo(128, 60);
-  ctx.moveTo(75, 45);
-  ctx.lineTo(100, 75);
-  ctx.moveTo(180, 45);
-  ctx.lineTo(155, 75);
+  ctx.arc(128, 22, 14, 0, Math.PI * 2);
+  ctx.fill();
   ctx.stroke();
 
-  // --- Wilson's Face ---
+  // --- Face ---
   ctx.fillStyle = '#f7e7d0';
   ctx.strokeStyle = '#231811';
   ctx.lineWidth = 4;
@@ -76,18 +84,16 @@ export function createPlayerTexture(hasTorch: boolean = false, hasAxe: boolean =
   ctx.fill();
   ctx.stroke();
 
-  // Forehead hair wisps
-  ctx.fillStyle = '#110f12';
+  // Beanie brim (knitted band over forehead)
+  ctx.fillStyle = '#24766e';
+  ctx.strokeStyle = '#0f2e2b';
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(90, 85);
-  ctx.lineTo(110, 102);
-  ctx.lineTo(128, 90);
-  ctx.lineTo(146, 102);
-  ctx.lineTo(166, 85);
-  ctx.closePath();
+  ctx.roundRect(76, 80, 104, 20, 8);
   ctx.fill();
+  ctx.stroke();
 
-  // Distressed Don't Starve Dark Circles & Big Gaunt Eyes
+  // Tired dark circles & Big Gaunt Eyes
   ctx.fillStyle = '#423329';
   ctx.beginPath();
   ctx.arc(106, 112, 16, 0, Math.PI * 2);
@@ -140,9 +146,9 @@ export function createPlayerTexture(hasTorch: boolean = false, hasAxe: boolean =
   ctx.quadraticCurveTo(128, 145, 139, 140);
   ctx.stroke();
 
-  // --- Wilson's Body & Outfit ---
-  // White collar
-  ctx.fillStyle = '#ede5d8';
+  // --- Body & Outfit ---
+  // Cream collar
+  ctx.fillStyle = '#e9dcc0';
   ctx.strokeStyle = '#221812';
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -153,8 +159,8 @@ export function createPlayerTexture(hasTorch: boolean = false, hasAxe: boolean =
   ctx.fill();
   ctx.stroke();
 
-  // Red Waistcoat
-  ctx.fillStyle = '#8b2518';
+  // Olive patched coat
+  ctx.fillStyle = '#5f6b2e';
   ctx.strokeStyle = '#221812';
   ctx.lineWidth = 4;
   ctx.beginPath();
@@ -314,7 +320,7 @@ export function createEvergreenTreeTexture(): THREE.CanvasTexture {
     ctx.fill();
     ctx.stroke();
 
-    // Don't Starve signature pine cross-hatch shading
+    // Signature pine cross-hatch shading
     ctx.strokeStyle = '#16281e';
     ctx.lineWidth = 2.5;
     for (let x = leftX + 15; x < rightX - 15; x += 18) {
@@ -910,7 +916,7 @@ export function createGroundTexture(): THREE.CanvasTexture {
   canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
 
-  // Don't Starve dry Savanna / Autumn ground palette
+  // Dry savanna / Autumn ground palette
   ctx.fillStyle = '#3c2e21';
   ctx.fillRect(0, 0, 512, 512);
 

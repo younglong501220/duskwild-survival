@@ -471,7 +471,7 @@ export default function App() {
             <span className="text-xl">🕯️</span>
             <div>
               <h1 className="font-cinzel text-sm md:text-base font-bold text-[#eedaa2] tracking-wider leading-none">
-                Don't Starve
+                Duskwild
               </h1>
               <span className="text-[10px] text-[#a4917e] font-semibold tracking-wider">
                 荒野求生 (Web Survival)
@@ -596,7 +596,7 @@ export default function App() {
           <div className="relative w-full max-w-lg bg-[#18110a] border-3 border-[#6b4c33] rounded-2xl p-6 shadow-2xl text-[#e8ded2] max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-[#4d3624]">
               <h3 className="font-cinzel text-lg font-bold text-[#eedaa2] flex items-center gap-2">
-                <span>📜</span> 《饑荒》荒野求生與料理法則
+                <span>📜</span> 《暮色荒野》求生與料理法則
               </h3>
               <button
                 onClick={() => setShowHelpModal(false)}

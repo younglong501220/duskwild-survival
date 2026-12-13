@@ -1,6 +1,5 @@
 {
-  "name": "Don't Starve Web Survival",
-  "description": "2.5D Don't Starve survival game built with Three.js billboard rendering, 360 camera rotation, day-night clock, sanity hallucinations, crafting tech tree, and Charlie shadow attacks.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "暮色荒野 Duskwild Survival",
+  "description": "原創 2.5D 荒野求生：Three.js 紙片人渲染、360 度旋轉鏡頭、日夜時鐘、理智值幻覺與料理合成。",
+  "requestFramePermissions": []
 }
