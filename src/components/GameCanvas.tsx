@@ -21,6 +21,21 @@ import {
   createGroundTexture,
 } from '../graphics/textureGenerator';
 import { soundEngine } from '../audio/soundEngine';
+import { readSave, writeSave, clearSave, startAutoSave, showSaveToast } from '../saveGame';
+
+// 本機存檔：玩家位置、生存數值、日數與時間、世界上的資源與建造物；背包由 App 一起存
+export const DUSKWILD_SAVE_KEY = 'duskwild-survival-save-v1';
+export interface DuskwildSave {
+  v: 1;
+  player: { x: number; z: number; cameraAngle: number };
+  stats: {
+    health: number; maxHealth: number; hunger: number; maxHunger: number; sanity: number; maxSanity: number;
+    dayCount: number; timeOfDay: number; techLevel: number; torchDurability: number;
+  };
+  entities: WorldEntity[];
+  inventory: Record<ResourceType, number>;
+  equippedTool: ResourceType | null;
+}
 
 // ============================================================================
 // WEATHER CONSTANTS & CONFIGURATION
@@ -180,6 +195,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   actionTriggerRef,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const inventoryRef = useRef(inventory);
+  inventoryRef.current = inventory;
+  const equippedToolRef = useRef(equippedTool);
+  equippedToolRef.current = equippedTool;
 
   // References for mutable game loop state
   const stateRef = useRef({
@@ -639,8 +658,27 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     scene.add(playerMesh);
     playerMeshRef.current = playerMesh;
 
+    // --- 讀取存檔：有存檔就還原世界與數值，否則隨機生成新世界 ---
+    const saved = readSave<DuskwildSave>(DUSKWILD_SAVE_KEY);
+    const restored = !!(saved && saved.v === 1 && Array.isArray(saved.entities) && saved.entities.length);
+    if (saved && restored) {
+      saved.entities.forEach((ent) => {
+        spawnEntity(ent.type, ent.x, ent.z);
+        const last = entitiesRef.current[entitiesRef.current.length - 1];
+        if (last) Object.assign(last.ent, ent);
+      });
+      Object.assign(stateRef.current, saved.stats, {
+        playerX: saved.player.x,
+        playerZ: saved.player.z,
+        cameraAngle: saved.player.cameraAngle,
+        targetCameraAngle: saved.player.cameraAngle,
+      });
+      playerMesh.position.set(saved.player.x, 1.15, saved.player.z);
+      showSaveToast(`已讀取上次的進度（第 ${saved.stats.dayCount} 天）`);
+    }
+
     // --- Spawn World Resources Initially ---
-    const entitiesToSpawn: [WorldEntity['type'], number][] = [
+    const entitiesToSpawn: [WorldEntity['type'], number][] = restored ? [] : [
       ['tree', 48],
       ['grass', 40],
       ['sapling', 38],
@@ -660,8 +698,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     });
 
     // Spawn 1 initial campfire and 1 crock pot near start so player has safe haven
-    spawnEntity('campfire', 4, 3);
-    spawnEntity('crock_pot', -4, 2);
+    if (!restored) {
+      spawnEntity('campfire', 4, 3);
+      spawnEntity('crock_pot', -4, 2);
+    }
 
     // --- Keyboard Event Listeners ---
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1023,6 +1063,27 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const handleToggleWeatherClick = () => {
     weatherManagerRef.current.toggleWeather();
   };
+
+
+  // 自動存檔（每 5 秒、切到背景或關閉分頁時）；死亡後清除存檔，下次從新世界開始
+  useEffect(() => startAutoSave(() => {
+    const st = stateRef.current;
+    if (st.isDead) { clearSave(DUSKWILD_SAVE_KEY); return; }
+    if (!entitiesRef.current.length) return;
+    const data: DuskwildSave = {
+      v: 1,
+      player: { x: st.playerX, z: st.playerZ, cameraAngle: st.targetCameraAngle },
+      stats: {
+        health: st.health, maxHealth: st.maxHealth, hunger: st.hunger, maxHunger: st.maxHunger,
+        sanity: st.sanity, maxSanity: st.maxSanity, dayCount: st.dayCount, timeOfDay: st.timeOfDay,
+        techLevel: st.techLevel, torchDurability: st.torchDurability,
+      },
+      entities: entitiesRef.current.map((e) => e.ent).filter((e) => e.harvestable),
+      inventory: inventoryRef.current,
+      equippedTool: equippedToolRef.current,
+    };
+    writeSave(DUSKWILD_SAVE_KEY, data);
+  }), []);
 
   return (
     <div className="relative w-full h-full">

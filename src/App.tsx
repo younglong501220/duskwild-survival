@@ -6,7 +6,10 @@ import {
   WorldEntity,
   CraftRecipe,
 } from './types/game';
-import { GameCanvas } from './components/GameCanvas';
+import { GameCanvas, DUSKWILD_SAVE_KEY, DuskwildSave } from './components/GameCanvas';
+import { readSave, clearSave } from './saveGame';
+
+const savedGame = readSave<DuskwildSave>(DUSKWILD_SAVE_KEY);
 import { ClockDial } from './components/ClockDial';
 import { StatBadge } from './components/StatBadge';
 import { CraftingPanel } from './components/CraftingPanel';
@@ -39,7 +42,7 @@ export default function App() {
   });
 
   // Inventory state
-  const [inventory, setInventory] = useState<Record<ResourceType, number>>({
+  const [inventory, setInventory] = useState<Record<ResourceType, number>>(savedGame?.inventory ?? {
     cutgrass: 3,
     twigs: 3,
     flint: 2,
@@ -62,7 +65,7 @@ export default function App() {
     wet_goop: 0,
   });
 
-  const [equippedTool, setEquippedTool] = useState<ResourceType | null>(null);
+  const [equippedTool, setEquippedTool] = useState<ResourceType | null>(savedGame?.equippedTool ?? null);
   const [systemMessage, setSystemMessage] = useState<string>(
     '歡迎來到荒野！WASD 移動，Q/E 旋轉視角，空白鍵採集，左側可打開【烹飪鍋】燉煮美食！'
   );
@@ -385,6 +388,7 @@ export default function App() {
 
   // Full Game Restart
   const handleRestart = () => {
+    clearSave(DUSKWILD_SAVE_KEY);
     setStats({
       health: 150,
       maxHealth: 150,
